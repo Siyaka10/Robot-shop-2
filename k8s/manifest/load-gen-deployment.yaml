@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load-gen-deployment
+  labels:
+    app: load-gen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: load-gen
+  template:
+    metadata:
+      labels:
+        app: load-gen
+    spec:
+      containers:
+      - name: load-gen
+        image: suyaka11/robot-shop:load-gen
+        ports:
+        - containerPort: 8080

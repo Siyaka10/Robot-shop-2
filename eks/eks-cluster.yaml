@@ -1,0 +1,25 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: demo-robot-shop-2
+  region: us-east-2
+  version: "1.29"
+
+nodeGroups:
+  - name: app-nodes
+    instanceType: t3.medium
+    desiredCapacity: 3
+    minSize: 2
+    maxSize: 5
+    volumeSize: 20
+    ssh:
+      allow: true
+      publicKeyName: my-eks-key     # ⛳ Replace with actual EC2 key pair name
+    labels:
+      role: app
+    tags:
+      env: dev
+    iam:
+      withAddonPolicies:
+        autoScaler: true
